@@ -21,9 +21,13 @@ import { SITE_CONFIG } from './config/site';
 import { BookingSection } from './components/BookingSection';
 import { AppsSection } from './components/AppsSection';
 import { FaqSection } from './components/FaqSection';
+import { SeoLandingPage } from './components/SeoLandingPage';
+import { SEO_PAGES, getSeoPageByPath } from './data/seoPages';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const activeSeoPage =
+    typeof window !== 'undefined' ? getSeoPageByPath(window.location.pathname) : undefined;
 
   return (
     <div className="min-h-screen bg-[#070B14] text-slate-100">
@@ -45,19 +49,19 @@ export default function App() {
           </a>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-            <a href="#reservation" className="transition-colors hover:text-[#F5E6B3]">
-              Réserver
-            </a>
-            <a href="#applications" className="transition-colors hover:text-[#F5E6B3]">
+            <a href="/#applications" className="transition-colors hover:text-[#F5E6B3]">
               Applications
             </a>
-            <a href="#services" className="transition-colors hover:text-[#F5E6B3]">
-              Trajets
+            <a href="/aeroport-rennes/" className="transition-colors hover:text-[#F5E6B3]">
+              Aéroport RNS
             </a>
-            <a href="#flotte" className="transition-colors hover:text-[#F5E6B3]">
-              Véhicules
+            <a href="/gare-de-rennes/" className="transition-colors hover:text-[#F5E6B3]">
+              Gare TGV
             </a>
-            <a href="#faq" className="transition-colors hover:text-[#F5E6B3]">
+            <a href="/vtc-entreprise-rennes/" className="transition-colors hover:text-[#F5E6B3]">
+              Entreprises
+            </a>
+            <a href="/#faq" className="transition-colors hover:text-[#F5E6B3]">
               FAQ
             </a>
           </nav>
@@ -130,6 +134,10 @@ export default function App() {
       </header>
 
       <main>
+        {activeSeoPage ? (
+          <SeoLandingPage page={activeSeoPage} />
+        ) : (
+          <>
         {/* Hero */}
         <section className="hero-grid-bg relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -325,6 +333,31 @@ export default function App() {
                 </div>
               ))}
             </div>
+            {/* Dedicated SEO landing pages */}
+            <div className="mt-12 rounded-3xl border border-[#D4AF37]/20 bg-slate-950/50 p-6 sm:p-8">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-white">
+                    Guides &amp; pages dédiées par trajet
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Consultez nos informations détaillées sur nos transferts les plus demandés :
+                  </p>
+                </div>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {SEO_PAGES.map((p) => (
+                  <a
+                    key={p.slug}
+                    href={p.path}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#D4AF37]/60 hover:bg-[#D4AF37]/10 hover:text-[#F5E6B3]"
+                  >
+                    {p.navLabel}
+                    <ArrowRight className="h-3 w-3 text-[#D4AF37]" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -386,6 +419,8 @@ export default function App() {
 
         {/* FAQ */}
         <FaqSection />
+          </>
+        )}
       </main>
 
       {/* Footer */}
@@ -439,32 +474,26 @@ export default function App() {
             </div>
 
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-white">Navigation</h3>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                Trajets populaires
+              </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-                <li>
+                {SEO_PAGES.map((p) => (
+                  <li key={p.slug}>
+                    <a href={p.path} className="hover:text-[#F5E6B3]">
+                      {p.navLabel}
+                    </a>
+                  </li>
+                ))}
+                <li className="pt-1">
                   <a
                     href={SITE_CONFIG.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#F5E6B3] hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-[#F5E6B3] hover:underline"
                   >
                     Réserver &amp; payer
                     <ExternalLink className="h-3 w-3" />
-                  </a>
-                </li>
-                <li>
-                  <a href="#applications" className="hover:text-white">
-                    Applications &amp; QR Codes
-                  </a>
-                </li>
-                <li>
-                  <a href="#services" className="hover:text-white">
-                    Transferts gares &amp; aéroports
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-white">
-                    Questions fréquentes
                   </a>
                 </li>
               </ul>
