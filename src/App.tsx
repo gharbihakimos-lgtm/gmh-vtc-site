@@ -15,7 +15,6 @@ import {
   X,
   Star,
   Smartphone,
-  Car,
 } from 'lucide-react';
 import { SITE_CONFIG } from './config/site';
 import { BookingSection } from './components/BookingSection';
@@ -34,10 +33,14 @@ export default function App() {
       {/* Header / Navigation */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF37]/50 bg-[#0B1120] text-[#D4AF37] shadow-inner shadow-[#D4AF37]/10">
-              <Car className="h-5 w-5" />
-            </div>
+          <a href="/" className="flex items-center gap-3 group">
+            <img
+              src="/logo-gmh-vtc.png"
+              alt="GMH VTC"
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-xl object-cover shadow-md shadow-black/50 ring-1 ring-white/15"
+            />
             <div>
               <span className="block font-display text-lg font-extrabold tracking-tight text-white">
                 GMH <span className="text-[#D4AF37]">VTC</span>
@@ -428,10 +431,14 @@ export default function App() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-3">
             <div>
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/50 bg-[#0B1120] text-[#D4AF37]">
-                  <Car className="h-4 w-4" />
-                </div>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/logo-gmh-vtc.png"
+                  alt="GMH VTC"
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-xl object-cover ring-1 ring-white/15"
+                />
                 <span className="font-display text-lg font-extrabold text-white">
                   GMH <span className="text-[#D4AF37]">VTC</span>
                 </span>
